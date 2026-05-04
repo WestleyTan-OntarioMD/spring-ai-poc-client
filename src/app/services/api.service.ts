@@ -108,16 +108,16 @@ export class ApiService {
                 currentText = <string>event.partialText;
                 const newText = currentText
                   .substring(lastLength)
+                  .replace(/\n{1,2}data:/gi, '')
                   .replace(/^data:/, '')
-                  .replace(/\n\ndata:/gi, '')
                   .trimEnd();
                 lastLength = currentText.length;
                 this.assistantMessage$.next(newText);
               }
             } else if (event.type === HttpEventType.Response) {
               const final = currentText
+                .replace(/\n{1,2}data:/gi, '')
                 .replace(/^data:/, '')
-                .replace(/\n\ndata:/gi, '')
                 .trimEnd();
 
               subscriber.complete();

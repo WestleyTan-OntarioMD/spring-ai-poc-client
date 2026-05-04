@@ -63,7 +63,7 @@ export class ChatComponent implements OnDestroy {
 
     this.apiService.assistantMessage$
       .pipe(
-        concatMap((text) => of(text).pipe(delay(500))),
+        concatMap((text) => of(text).pipe(delay(200))),
         takeUntil(this.destory$),
       )
       .subscribe({
@@ -98,6 +98,7 @@ export class ChatComponent implements OnDestroy {
         tap((nextKey) => {
           localStorage.setItem('sessionKey', nextKey);
           this.sessionKey = nextKey;
+          this.buttonDisabled = false;
         }),
       )
       .subscribe((sessionKey) =>
@@ -167,7 +168,6 @@ export class ChatComponent implements OnDestroy {
     const formVal = this.form.value as UserQuery;
     this.addToChats(this.sessionKey, true, formVal.content);
     this.addToChats(this.sessionKey, false, '');
-    this.scrollToBottom();
 
     const formData = new FormData();
     formData.append(
@@ -180,17 +180,20 @@ export class ChatComponent implements OnDestroy {
     }
 
     this.form.reset();
-    this.apiService.sendMessage(this.sessionKey, formData).subscribe({
-      next: () => {
-        fileInput.value = '';
-        this.selectedFile = null;
-      },
-      error: (err) => console.error('ERROR:', err),
-      complete: () => {
-        this.message.nativeElement.focus();
-        this.buttonDisabled = false;
-      },
-    });
+    this.apiService
+      .sendMessage(this.sessionKey, formData)
+      .pipe(tap(() => this.scrollToBottom()))
+      .subscribe({
+        next: () => {
+          fileInput.value = '';
+          this.selectedFile = null;
+        },
+        error: (err) => console.error('ERROR:', err),
+        complete: () => {
+          this.message.nativeElement.focus();
+          this.buttonDisabled = false;
+        },
+      });
   }
 
   scrollToBottom() {
