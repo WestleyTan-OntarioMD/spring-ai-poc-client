@@ -110,7 +110,8 @@ export class ApiService {
                   .substring(lastLength)
                   .replace(/\n{1,2}data:/gi, '')
                   .replace(/^data:/, '')
-                  .trimEnd();
+                  .trimEnd()
+                  .replace(/(^|[^\n])(\d+\.)/g, '$1\n$2');
                 lastLength = currentText.length;
                 this.assistantMessage$.next(newText);
               }
@@ -118,7 +119,8 @@ export class ApiService {
               const final = currentText
                 .replace(/\n{1,2}data:/gi, '')
                 .replace(/^data:/, '')
-                .trimEnd();
+                .trimEnd()
+                .replace(/(^|[^\n])(\d+\.)/g, '$1\n$2');
 
               subscriber.complete();
               this.assistantMessageReturned$.next(final);
