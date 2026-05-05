@@ -70,7 +70,10 @@
   </article>
 
   <article class="col-6">
-    <h2>Chat Details</h2>
+    <div class="d-flex flex-row align-items-center">
+      <h2>Chat Details</h2>
+      <mat-icon class="mb-3" [matMenuTriggerFor]="menu">info</mat-icon>
+    </div>
 
     <div class="d-flex flex-column justify-content-start chat-container">
       <ng-container *ngFor="let conversation of conversations">
@@ -109,3 +112,10 @@
     </div>
   </article>
 </main>
+<mat-menu #menu="matMenu">
+  <div mat-menu-item>
+    <h3>Output Testing:</h3>
+    <p>Redacted: man, woman, men, women, kid, kids</p>
+    <p>Prohibited: Canada, Quebec, Montreal</p>
+  </div>
+</mat-menu>
