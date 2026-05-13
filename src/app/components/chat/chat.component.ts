@@ -188,7 +188,7 @@ export class ChatComponent implements OnDestroy {
           fileInput.value = '';
           this.selectedFile = null;
         },
-        error: (err) => console.error('ERROR:', err),
+        error: () => (this.buttonDisabled = false),
         complete: () => {
           this.message.nativeElement.focus();
           this.buttonDisabled = false;
