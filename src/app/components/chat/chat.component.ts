@@ -137,18 +137,15 @@ export class ChatComponent implements OnDestroy {
     this.apiService
       .generateSession()
       .pipe(
-        tap((sessionId: SessionId) => {
-          const sessionKey = sessionId.key;
-          localStorage.setItem('sessionKey', sessionKey);
-          this.sessionKey = sessionKey;
+        tap(({ key }: SessionId) => {
+          localStorage.setItem('sessionKey', key);
+          this.sessionKey = key;
         }),
         concatMap(() => this.getSessions()),
       )
       .subscribe(() =>
         this.router.navigate([], {
-          queryParams: {
-            sessionKey: this.sessionKey,
-          },
+          queryParams: { sessionKey: this.sessionKey },
         }),
       );
   }
@@ -160,7 +157,6 @@ export class ChatComponent implements OnDestroy {
   sendChat(fileInput: HTMLInputElement) {
     if (this.form.invalid) {
       console.error(this.form.errors);
-      alert('Form errors!');
       return;
     }
 
