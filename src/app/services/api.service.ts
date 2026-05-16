@@ -1,17 +1,7 @@
 import { HttpClient, HttpEvent, HttpEventType } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
-import {
-  BehaviorSubject,
-  concatMap,
-  delay,
-  from,
-  map,
-  Observable,
-  of,
-  Subject,
-  take,
-} from 'rxjs';
+import { BehaviorSubject, delay, map, Observable, Subject } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 import { AgentTag } from '../models/agent-tag';
